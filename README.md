@@ -1,18 +1,16 @@
+<h1 align="center">
+SystemVerilog Unpacked Array Comparison and Copying
+</h1>
 
-
-\<h1 align="center">
-&#x20; SystemVerilog Unpacked Array Comparison and Copying
-\</h1>
-
-\<p align="center">
-&#x20; \<b>SystemVerilog | ModelSim | GVim\</b>
-\</p>
+<p align="center">
+<b>SystemVerilog | ModelSim | GVim</b>
+</p>
 
 ---
 
 ## 1. Project Overview
 
-This project demonstrates the use of **unpacked arrays in SystemVerilog**, focusing on array initialization, comparison, and copying.
+This project demonstrates the use of unpacked arrays in SystemVerilog, focusing on array initialization, comparison, and copying.
 
 Two unpacked arrays of type `byte` are declared, each containing 10 elements. The elements are initialized with random values using `$urandom_range(20,30)`.
 
@@ -36,12 +34,12 @@ The project performs the following operations:
 
 ## 3. Tools and Technologies
 
-| Tool          | Purpose                                   |
-| ------------- | ----------------------------------------- |
-| SystemVerilog | RTL coding and array operations           |
-| GVim          | Code editing                              |
-| ModelSim      | Compilation and simulation                |
-| GitHub        | Project documentation and version control |
+| Tool | Purpose |
+|---|---|
+| SystemVerilog | RTL coding and array operations |
+| GVim | Code editing |
+| ModelSim | Compilation and simulation |
+| GitHub | Project documentation and version control |
 
 ## 4. Repository Structure
 
@@ -57,7 +55,7 @@ systemverilog-unpacked-array-operations/
 
 ## 5. SystemVerilog Unpacked Arrays
 
-An unpacked array is a collection of elements stored using an unpacked dimension declared after the variable name.
+An unpacked array is a collection of elements declared using an unpacked dimension after the variable name.
 
 In this project, two unpacked arrays are declared:
 
@@ -108,9 +106,7 @@ end
 
 The system function `$urandom_range(20,30)` generates a random integer between 20 and 30, inclusive.
 
-Therefore, every element of both arrays receives a random value within this range.
-
-**Important:** The two arrays are initialized independently. Therefore, their contents are not necessarily identical.
+Both arrays are initialized independently, so their contents are not necessarily identical.
 
 ## 7. Displaying Array Contents
 
@@ -125,9 +121,7 @@ The `%p` format specifier displays the complete array contents in a readable for
 
 ## 8. Comparing Two Unpacked Arrays
 
-SystemVerilog supports equality comparison between compatible unpacked arrays.
-
-The equality operator (`==`) compares the corresponding elements of both arrays.
+The equality operator (`==`) compares corresponding elements of compatible unpacked arrays.
 
 ### Syntax
 
@@ -140,12 +134,10 @@ else
 
 ### Comparison Behaviour
 
-| Condition                                  | Result                   |
-| ------------------------------------------ | ------------------------ |
-| All corresponding elements are equal       | Comparison returns true  |
+| Condition | Result |
+|---|---|
+| All corresponding elements are equal | Comparison returns true |
 | At least one corresponding element differs | Comparison returns false |
-
-For this project, both arrays contain randomly generated values. Therefore, the initial comparison will generally indicate that the arrays do not match.
 
 ## 9. Whole-Array Assignment
 
@@ -161,8 +153,6 @@ Since both arrays have compatible data types and dimensions, the assignment is v
 
 ### Before Assignment
 
-The two arrays may contain different values:
-
 ```text
 byteA1 = '{27, 30, 28, 23, 25, 29, 23, 30, 26, 23}
 
@@ -175,7 +165,7 @@ byteA2 = '{29, 23, 24, 22, 30, 30, 25, 22, 25, 23}
 byteA1 = byteA2;
 ```
 
-Now both arrays contain identical elements.
+Both arrays now contain identical elements:
 
 ```text
 byteA1 = '{29, 23, 24, 22, 30, 30, 25, 22, 25, 23}
@@ -237,8 +227,6 @@ endmodule
 
 ## 11. ModelSim Simulation
 
-The project can be compiled and simulated using the ModelSim DO file.
-
 ### File: `run.do`
 
 ```tcl
@@ -248,8 +236,6 @@ run -all
 ```
 
 ### Simulation Commands
-
-Alternatively, execute the following commands in the ModelSim Transcript window:
 
 **Step 1: Compile the SystemVerilog code**
 
@@ -277,7 +263,7 @@ do run.do
 
 ## 12. Simulation Results
 
-The design was successfully compiled and simulated using ModelSim.
+The design was compiled and simulated using ModelSim.
 
 The simulation demonstrates two important operations:
 
@@ -286,21 +272,23 @@ The simulation demonstrates two important operations:
 
 ### 12.1 SystemVerilog Source Code
 
-\<p align="center">
-&#x20; \<img src="./Code.png"
-&#x20;      alt="SystemVerilog unpacked array comparison and assignment source code"
-&#x20;      width="900">
-\</p>
+<p align="center">
+  <img src="./Code.png" alt="SystemVerilog unpacked array comparison and assignment source code" width="900">
+</p>
 
-\<p align="center">
-&#x20; \<b>Figure 1: SystemVerilog Code for Unpacked Array Initialization, Comparison and Copying.\</b>
-\</p>
+<p align="center">
+  <b>Figure 1: SystemVerilog Code for Unpacked Array Initialization, Comparison and Copying.</b>
+</p>
 
 ### 12.2 ModelSim Simulation Output
 
-\<p align="center">   \<img src="./Result.png"        alt="ModelSim output showing unpacked array comparison and copying"        width="900"> \</p>
+<p align="center">
+  <img src="./Result.png" alt="ModelSim output showing unpacked array comparison and copying" width="900">
+</p>
 
-\<p align="center">   \<b>Figure 2: ModelSim Simulation Output Showing Array Comparison Before and After Assignment.\</b> \</p>
+<p align="center">
+  <b>Figure 2: ModelSim Simulation Output Showing Array Comparison Before and After Assignment.</b>
+</p>
 
 ### 12.3 Output Analysis
 
@@ -332,14 +320,14 @@ Both arrays matched
 
 ## 13. Important SystemVerilog Concepts
 
-| Concept                 | Description                                           |
-| ----------------------- | ----------------------------------------------------- |
-| `byte`                  | 8-bit signed data type                                |
-| `foreach`               | Iterates through array elements                       |
-| `$urandom_range(20,30)` | Generates random values from 20 to 30, inclusive      |
-| `%p`                    | Displays complete array contents                      |
-| `==`                    | Compares corresponding array elements                 |
-| `=`                     | Performs whole-array assignment for compatible arrays |
+| Concept | Description |
+|---|---|
+| `byte` | 8-bit signed data type |
+| `foreach` | Iterates through array elements |
+| `$urandom_range(20,30)` | Generates random values from 20 to 30, inclusive |
+| `%p` | Displays complete array contents |
+| `==` | Compares corresponding array elements |
+| `=` | Performs whole-array assignment for compatible arrays |
 
 ## 14. Key Learning Outcomes
 
@@ -365,6 +353,6 @@ This exercise provides a practical understanding of unpacked arrays, array compa
 
 ---
 
-\<p align="center">
-&#x20; \<b>SystemVerilog | Array Operations | ModelSim Simulation\</b>
-\</p>
+<p align="center">
+  <b>SystemVerilog | Array Operations | ModelSim Simulation</b>
+</p>
